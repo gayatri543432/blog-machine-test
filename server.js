@@ -17,19 +17,16 @@ const blogSchema=new mongoose.Schema({
         trim:true,
         minLength:[3,'Title must be at least 3 characters.']
     },
-    content:{
+    body:{
         type:String,
-        required:[true,'content is a required feild.'],
-        minLength:[5,'Content must be at least 5 characters.']
-    },
-    author:{
-        type:String,
-        default:'anonymous'
-    },
-    category:{
-        type:String,
-        required:[true,'category is a required feild.' ]
+        required:[true,'body is a required feild.'],
+        minLength:[5,'body must be at least 5 characters.']
+    }, 
+    userId: {
+        type: String,
+        required: [true, 'UserId is a required field.']
     }
+   
 },
 {
     timestamps:true
@@ -39,11 +36,7 @@ const blogSchema=new mongoose.Schema({
 
 const blogs=mongoose.model('blogs',blogSchema)
 
-app.get('/', (req, res) => {
-    res.status(200).json({
-        message: 'Blog API is running successfully!'
-    });
-});
+
 app.post('/api/blogs',async(req,res)=>{
     try{
         let reqBody=req.body
