@@ -187,7 +187,7 @@ app.delete('/api/blogs/:id',async(req,res)=>{
     }
 })
 
-const PORT=3000
+const PORT = process.env.PORT || 3000;
 
 async function startServer(){
     try{
@@ -202,7 +202,7 @@ async function startServer(){
         })
     }
     catch(err){
-        console.log(err)
+        console.log('Database Connection Error:', err)
     }
 }
 
