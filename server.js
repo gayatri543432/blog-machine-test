@@ -39,7 +39,11 @@ const blogSchema=new mongoose.Schema({
 
 const blogs=mongoose.model('blogs',blogSchema)
 
-
+app.get('/', (req, res) => {
+    res.status(200).json({
+        message: 'Blog API is running successfully!'
+    });
+});
 app.post('/api/blogs',async(req,res)=>{
     try{
         let reqBody=req.body
