@@ -12,7 +12,7 @@ app.use(express.json())
 
 const blogSchema=new mongoose.Schema({
     title:{
-        type:String,
+        type:String,                                                                        
         required:[true,'Title is a required feild.'],
         trim:true,
         minLength:[3,'Title must be at least 3 characters.']
