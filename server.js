@@ -50,9 +50,10 @@ app.post('/api/blogs',async(req,res)=>{
     }
     catch(err){
         if(err.name === 'ValidationError'){
+            let errMsg = Object.values(err.errors)
             return res.status(400).json({
                 message:'Validation Error',
-                errors:err.errors
+                errors:errMsg.map(e=>e.message)
             })
         }
 
@@ -138,11 +139,13 @@ app.patch('/api/blogs/:id',async(req,res)=>{
         }
 
         if(err.name === 'ValidationError'){
+            let errMsg = Object.values(err.errors)
             return res.status(400).json({
                 message:'Validation Error',
-                errors:err.errors
+                errors:errMsg.map(e=>e.message)
             })
         }
+
 
         res.status(500).json({
             message:'Server Error'
